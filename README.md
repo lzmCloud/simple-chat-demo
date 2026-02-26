@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simple Chat Demo
 
-## Getting Started
+一个基于 Next.js 和 DeepSeek API 的简单聊天应用。
 
-First, run the development server:
+## 功能特点
+
+- ✨ 简洁的聊天界面
+- 🚀 使用 Next.js 14 App Router
+- 💬 基于 DeepSeek API（兼容 OpenAI SDK）
+- 🎨 使用 Tailwind CSS 样式
+- ☁️ 支持部署到 Vercel
+
+## 本地开发
+
+1. 安装依赖：
+
+```bash
+npm install
+```
+
+2. 配置环境变量：
+
+创建 `.env.local` 文件并添加你的 API Key：
+
+```
+OPENAI_API_KEY=your-deepseek-api-key
+```
+
+获取 DeepSeek API Key：https://platform.deepseek.com/api_keys
+
+3. 启动开发服务器：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. 访问 http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 部署到 Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 将代码推送到 GitHub
 
-## Learn More
+2. 在 Vercel 中导入项目
 
-To learn more about Next.js, take a look at the following resources:
+3. 在 Vercel 项目设置中添加环境变量：
+   - `OPENAI_API_KEY`: 你的 DeepSeek API Key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. 部署完成！
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 项目结构
 
-## Deploy on Vercel
+```
+simple-chat-demo/
+├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.ts          # API 路由
+│   ├── page.tsx                  # 聊天页面
+│   └── layout.tsx                # 布局
+├── .env.local                    # 环境变量（不提交到 Git）
+├── package.json
+└── README.md
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 技术栈
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **框架**: Next.js 15 (App Router)
+- **语言**: TypeScript
+- **样式**: Tailwind CSS
+- **API**: OpenAI SDK (兼容 DeepSeek)
+- **部署**: Vercel
+
+## 注意事项
+
+- `.env.local` 文件包含敏感信息，已添加到 `.gitignore`
+- 部署到 Vercel 时需要在项目设置中配置环境变量
+- DeepSeek API 使用与 OpenAI 兼容的接口
+
+## License
+
+MIT
